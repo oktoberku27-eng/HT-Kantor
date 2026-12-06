@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Sign Directory Juanda Airport 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-mono-callsign {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Dynamic Aviation Command Center Background */
+        .app-bg {
+            background-color: #0b1329;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.45) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.45) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.25) 0px, transparent 50%),
+                linear-gradient(135deg, rgba(11, 19, 41, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%),
+                url('https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Glassmorphism Next-Gen Panel */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.3);
+        }
+        .glass-header {
+            background: rgba(11, 19, 41, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .header-glow {
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.45);
+        }
+        .table-row-hover {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .table-row-hover:hover {
+            transform: translateY(-1px);
+            background-color: rgba(239, 246, 255, 0.95) !important;
+            box-shadow: 0 4px 14px -2px rgba(14, 165, 233, 0.18);
+        }
+        /* Touch target adjustment for touchscreens */
+        @media (max-width: 639px) {
+            .mobile-card {
+                background: rgba(255, 255, 255, 0.92);
+                backdrop-filter: blur(16px);
+            }
+        }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+
+        @media print {
+            header, .search-container, .action-btns, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .glass-panel {
+                box-shadow: none !important;
+                border: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body class="app-bg text-slate-800 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+    <!-- Header & Command Bar -->
+    <header class="glass-header text-white sticky top-0 z-50 border-b border-cyan-400/40 header-glow">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                
+                <!-- Logo Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-600 p-0.5 shadow-lg shadow-cyan-500/30 shrink-0">
+                        <div class="w-full h-full bg-slate-950/40 rounded-[10px] sm:rounded-[14px] flex items-center justify-center backdrop-blur-md">
+                            <i class="fa-solid fa-plane-departure text-xl sm:text-2xl text-cyan-300"></i>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 sm:gap-2 mb-0.5 flex-wrap">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black tracking-wider uppercase bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 whitespace-nowrap">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span> DIRECTORY
+                            </span>
+                            <span class="text-[10px] sm:text-[11px] text-slate-300 font-bold tracking-wider truncate">JUANDA (SUB/WARR)</span>
+                        </div>
+                        <h1 class="text-base sm:text-xl md:text-2xl font-black tracking-tight text-white flex items-center gap-1.5 truncate">
+                            CALL SIGN DIRECTORY <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-amber-300">2025</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex items-center justify-between sm:justify-end gap-2 text-xs action-btns">
+                    <div class="bg-slate-900/80 backdrop-blur-md px-3 py-1.5 sm:py-2 rounded-xl border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-database text-cyan-400 text-xs sm:text-sm"></i>
+                        <div class="leading-none">
+                            <span class="text-slate-400 block text-[8px] sm:text-[9px] uppercase font-bold">Total</span>
+                            <span id="totalCount" class="font-black text-amber-300 text-xs sm:text-sm">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <button onclick="openAddModal()" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-black tracking-wide transition-all shadow-lg shadow-cyan-500/25 active:scale-95 flex items-center gap-1.5 border border-cyan-300/30 text-xs">
+                            <i class="fa-solid fa-plus text-xs"></i> <span>TAMBAH</span>
+                        </button>
+
+                        <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 p-2 sm:px-3 sm:py-2.5 rounded-xl border border-cyan-500/30 font-bold transition active:scale-95 flex items-center gap-1.5" title="Cetak / Save PDF">
+                            <i class="fa-solid fa-print"></i> <span class="hidden md:inline">Cetak</span>
+                        </button>
+                        
+                        <button onclick="resetFilters()" class="bg-white/10 hover:bg-white/20 text-white p-2 sm:px-3 sm:py-2.5 rounded-xl border border-white/20 font-bold transition active:scale-95 flex items-center gap-1.5" title="Reset Filter">
+                            <i class="fa-solid fa-rotate-left"></i> <span class="hidden md:inline">Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow w-full">
+
+        <!-- Search & Filter Panel -->
+        <div class="glass-panel rounded-2xl p-3.5 sm:p-5 mb-4 sm:mb-6 search-container">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+                
+                <!-- Search Box -->
+                <div class="md:col-span-7 lg:col-span-8 relative">
+                    <label for="searchInput" class="block text-[10px] sm:text-[11px] font-extrabold uppercase text-slate-500 mb-1 tracking-wider">
+                        <i class="fa-solid fa-magnifying-glass text-cyan-600 mr-1"></i> Pencarian Cepat
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Ketik Pos, Call Sign, atau Section..." 
+                               class="w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-white/90 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition text-xs sm:text-sm text-slate-900 placeholder-slate-400 font-semibold shadow-sm">
+                        <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i class="fa-solid fa-circle-xmark text-base"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section Dropdown Filter -->
+                <div class="md:col-span-5 lg:col-span-4">
+                    <label for="sectionFilter" class="block text-[10px] sm:text-[11px] font-extrabold uppercase text-slate-500 mb-1 tracking-wider">
+                        <i class="fa-solid fa-filter text-cyan-600 mr-1"></i> Filter Menurut Section
+                    </label>
+                    <div class="relative">
+                        <select id="sectionFilter" class="w-full pl-3.5 pr-9 py-2.5 sm:py-3 bg-white/90 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition text-xs sm:text-sm text-slate-800 font-bold shadow-sm appearance-none cursor-pointer">
+                            <option value="">Semua Section (All)</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-xs"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick Pill Buttons -->
+            <div class="mt-3 pt-3 border-t border-slate-200/60 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="quickPills">
+                <span class="text-[9px] sm:text-[10px] font-black uppercase text-slate-400 tracking-wider whitespace-nowrap mr-1">Akses Cepat:</span>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center sm:justify-start gap-3 transition-all duration-300 opacity-0 pointer-events-none z-50 text-xs sm:text-sm border border-cyan-400/30 backdrop-blur-md">
+            <i class="fa-solid fa-circle-check text-cyan-400 text-lg sm:text-xl"></i>
+            <span id="toastMessage" class="font-medium text-center sm:text-left">Call Sign berhasil disalin!</span>
+        </div>
+
+        <!-- Modal Tambah Data -->
+        <div id="addModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden no-print">
+            <div class="glass-panel rounded-2xl sm:rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-white/60 transform transition-all max-h-[90vh] flex flex-col">
+                <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-cyan-500/20 shrink-0">
+                    <h3 class="font-black text-xs sm:text-sm flex items-center gap-2 tracking-wide text-cyan-300 uppercase">
+                        <i class="fa-solid fa-folder-plus text-amber-400"></i> Tambah Call Sign Baru
+                    </h3>
+                    <button onclick="closeAddModal()" class="text-slate-400 hover:text-white transition p-1">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <form id="addForm" onsubmit="handleAddData(event)" class="p-4 sm:p-6 space-y-3.5 overflow-y-auto">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Pengguna / Pos</label>
+                        <input type="text" id="inputPos" required placeholder="Contoh: SECURITY PATROLI T3" 
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 text-xs sm:text-sm outline-none font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Call Sign</label>
+                        <input type="text" id="inputCallsign" required placeholder="Contoh: TANGGO 5" 
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 text-xs sm:text-sm outline-none font-black text-blue-700 font-mono-callsign uppercase tracking-wider">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Section</label>
+                        <input type="text" id="inputSection" required placeholder="Contoh: NTMA PROTECTION" list="sectionSuggestions"
+                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-cyan-500 text-xs sm:text-sm outline-none font-semibold">
+                        <datalist id="sectionSuggestions"></datalist>
+                    </div>
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" onclick="closeAddModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">Batal</button>
+                        <button type="submit" class="px-4 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-xs font-extrabold rounded-xl transition shadow-md shadow-cyan-500/25">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dynamic Responsive Container (Cards on Mobile / Table on Desktop) -->
+        <div class="glass-panel rounded-2xl shadow-2xl overflow-hidden border border-white/60">
+            
+            <!-- Mobile Cards View (Visible on small screens < sm) -->
+            <div id="mobileCardsView" class="block sm:hidden divide-y divide-slate-200/70">
+                <!-- Mobile items rendered dynamically -->
+            </div>
+
+            <!-- Desktop Table View (Visible on >= sm) -->
+            <div class="hidden sm:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-white text-[11px] font-black uppercase tracking-wider border-b border-cyan-400/20">
+                            <th class="py-3.5 px-4 w-14 text-center">No</th>
+                            <th class="py-3.5 px-5">Pengguna / Pos</th>
+                            <th class="py-3.5 px-5">Call Sign</th>
+                            <th class="py-3.5 px-5">Section</th>
+                            <th class="py-3.5 px-4 w-28 text-center no-print">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTable" class="divide-y divide-slate-200/70 text-sm font-medium">
+                        <!-- Dynamic Content Loaded by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Standby / Empty State -->
+            <div id="noResults" class="hidden py-12 sm:py-16 text-center px-4">
+                <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-3xl bg-cyan-100 text-cyan-600 mb-3 shadow-inner">
+                    <i class="fa-solid fa-magnifying-glass text-xl sm:text-2xl"></i>
+                </div>
+                <h3 class="text-slate-800 font-extrabold text-sm sm:text-base">Data Tidak Ditemukan</h3>
+                <p class="text-slate-500 text-xs mt-1">Coba gunakan kata kunci lain atau pilih ulang filter section.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-header text-white border-t border-cyan-400/20 mt-6 sm:mt-8 py-3.5 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-[11px] sm:text-xs text-cyan-200/80 font-medium">
+            &copy; 2025 Bandara Internasional Juanda Surabaya - Operational Call Sign Directory
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script>
+        const defaultCallSignData = [
+            { no: 1, pos: "GENERAL MANAGER", callsign: "GOLF MIKE", section: "GM" },
+            { no: 2, pos: "CO. GENERAL MANAGER", callsign: "CHARLIE OSCAR", section: "CO.GM" },
+            { no: 3, pos: "AIRPORT OPERATION CENTER HEAD", callsign: "CHARLIE HOTEL", section: "AOCH" },
+            { no: 4, pos: "AIRPORT OPERATION & SERVICES DIVISION HEAD", callsign: "ALFA OSCAR", section: "AIRPORT OPERATION" },
+            { no: 5, pos: "AIRPORT OPERATION AIRSIDE DEPARTMENT HEAD", callsign: "OSCAR ALFA", section: "AIRPORT OPERATION" },
+            { no: 6, pos: "AIRLINE SERVICE SUPERVISOR T1", callsign: "ALFA TANGGO 1", section: "AIRPORT OPERATION" },
+            { no: 7, pos: "AIRLINE SERVICE SUPERVISOR T2", callsign: "ALFA TANGGO 2", section: "AIRPORT OPERATION" },
+            { no: 8, pos: "CARGO SERVICE SUPERVISOR", callsign: "ALFA KILO", section: "AIRPORT OPERATION" },
+            { no: 9, pos: "AIRPORT OPERATION LANDSIDE DEPARTMENT HEAD", callsign: "OSCAR LIMA", section: "AIRPORT OPERATION" },
+            { no: 10, pos: "PASSANGER SERVICE SUPERVISOR T1", callsign: "LIMA TANGGO 1", section: "AIRPORT OPERATION" },
+            { no: 11, pos: "PASSANGER SERVICE SUPERVISOR T2", callsign: "LIMA TANGGO 2", section: "AIRPORT OPERATION" },
+            { no: 12, pos: "ARRF DEP HEAD", callsign: "OSCAR ROMEO", section: "AIRPORT OPERATION" },
+            { no: 13, pos: "ARRF SUPERVISOR T1", callsign: "ROMEO TANGGO 1", section: "AIRPORT OPERATION" },
+            { no: 14, pos: "ARRF SUPERVISOR T2", callsign: "ROMEO TANGGO 2", section: "AIRPORT OPERATION" },
+            { no: 15, pos: "AIRPORT SERVICE IMPROVEMENT DEP HEAD", callsign: "OSCAR SIERRA", section: "AIRPORT OPERATION" },
+            { no: 16, pos: "AIRPORT SERVICE & HOSPITALITY SPV T1", callsign: "SIERRA TANGGO 1", section: "AIRPORT OPERATION" },
+            { no: 17, pos: "AIRPORT SERVICE & HOSPITALITY SPV T2", callsign: "SIERRA TANGGO 2", section: "AIRPORT OPERATION" },
+            { no: 18, pos: "AIRPORT TECHNICAL DIVISION HEAD", callsign: "ALFA TANGGO", section: "AIRPORT TECHNICAL" },
+            { no: 19, pos: "AIRPORT AIRSIDE FACILITIES DEP HEAD", callsign: "TANGGO ALFA", section: "AIRPORT TECHNICAL" },
+            { no: 20, pos: "AIRPORT AIRSIDE SPV", callsign: "ALFA FOXTROT", section: "AIRPORT TECHNICAL" },
+            { no: 21, pos: "AIRPORT LANDSIDE DEP HEAD", callsign: "TANGGO LIMA", section: "AIRPORT TECHNICAL" },
+            { no: 22, pos: "LANDSIDE & LANSCAPE SPV", callsign: "LIMA SIERRA", section: "AIRPORT TECHNICAL" },
+            { no: 23, pos: "AIRPORT EQUIPMENT DEP HEAD", callsign: "TANGGO ECHO", section: "AIRPORT TECHNICAL" },
+            { no: 24, pos: "ELEKTRIKAL SPV", callsign: "ECHO SIERRA", section: "AIRPORT TECHNICAL" },
+            { no: 25, pos: "MEKANIKAL SPV", callsign: "ECHO MIKE", section: "AIRPORT TECHNICAL" },
+            { no: 26, pos: "BAGGAGE HANDLING SPV", callsign: "ECHO BRAVO", section: "AIRPORT TECHNICAL" },
+            { no: 27, pos: "AIRPORT TECHNOLOGY DEP HEAD", callsign: "TANGGO INDIA", section: "AIRPORT TECHNICAL" },
+            { no: 28, pos: "AIRPORT TECHNOLOGY SPV", callsign: "INDIA SIERRA", section: "AIRPORT TECHNICAL" },
+            { no: 29, pos: "AIRPORT SAFETY, RISK & PERFORMANCE DEP HEAD", callsign: "TANGGO INDIA", section: "AIRPORT SAFETY" },
+            { no: 30, pos: "SAFETY MANAGEMENT SYSTEM & OCCUPATIONAL SAFETY DEP HEAD", callsign: "FOXTROT MIKE", section: "AIRPORT SAFETY" },
+            { no: 31, pos: "AIRPORT SECURITY DIVISION HEAD", callsign: "ALFA SIERRA", section: "STAFF" },
+            { no: 32, pos: "AIRPORT SECURITY SCREENING DEPARTMENT HEAD", callsign: "SIERA SIERA", section: "STAFF" },
+            { no: 33, pos: "AIRPORT SECURITY PROTECTION DEPARTMENT HEAD", callsign: "SIERRA PAPA", section: "STAFF" },
+            { no: 34, pos: "AIRPORT SECURITY INVESTIGATOR 1", callsign: "ROMEO DELTA 1", section: "STAFF" },
+            { no: 35, pos: "AIRPORT SECURITY INVESTIGATOR 2", callsign: "ROMEO DELTA 2", section: "STAFF" },
+            { no: 36, pos: "AIRPORT SECURITY COORDINATOR 1", callsign: "CHARLIE ROMEO 1", section: "STAFF" },
+            { no: 37, pos: "AIRPORT SECURITY COORDINATOR 2", callsign: "CHARLIE ROMEO 2", section: "STAFF" },
+            { no: 38, pos: "AIRPORT SECURITY CHIEF SCP T1", callsign: "SIERRA LIMA 1", section: "SCREENING TERMINAL 1" },
+            { no: 39, pos: "PSCP T1", callsign: "PAPA ALFA", section: "SCREENING TERMINAL 1" },
+            { no: 40, pos: "HBSCP DEP 1", callsign: "HOTEL ALFA", section: "SCREENING TERMINAL 1" },
+            { no: 41, pos: "HBSCP DEP 2", callsign: "HOTEL BRAVO", section: "SCREENING TERMINAL 1" },
+            { no: 42, pos: "HBSCP DEP 3", callsign: "HOTEL CHARLIE", section: "SCREENING TERMINAL 1" },
+            { no: 43, pos: "HBSCP DEP 4", callsign: "HOTEL DELTA", section: "SCREENING TERMINAL 1" },
+            { no: 44, pos: "REUNITED 2", callsign: "ROMEO BRAVO", section: "SCREENING TERMINAL 1" },
+            { no: 45, pos: "REUNITED 3", callsign: "ROMEO CHARLIE", section: "SCREENING TERMINAL 1" },
+            { no: 46, pos: "AIRPORT SECURITY CHIEF SCP T2", callsign: "SIERRA LIMA 2", section: "SCREENING TERMINAL 2" },
+            { no: 47, pos: "PSCP T2", callsign: "PAPA BRAVO", section: "SCREENING TERMINAL 2" },
+            { no: 48, pos: "HBSCP T2", callsign: "HOTEL SIERRA", section: "SCREENING TERMINAL 2" },
+            { no: 49, pos: "OOG T2", callsign: "OSCAR GOLF", section: "SCREENING TERMINAL 2" },
+            { no: 50, pos: "AIRPORT SECURITY CHIEF TMA T1", callsign: "PAPA TANGGO 1", section: "TMA PROTECTION T1" },
+            { no: 51, pos: "AIRPORT SECURITY CHIEF ASSISTANT 1 (WP)", callsign: "CHARLIE TANGGO", section: "TMA PROTECTION T1" },
+            { no: 52, pos: "AIRPORT SECURITY CHIEF ASSISTANT 2 (CCTV)", callsign: "CHARLIE VEGA", section: "TMA PROTECTION T1" },
+            { no: 53, pos: "CHECK-IN DEPARTURE 1", callsign: "ARIES ALFA", section: "TMA PROTECTION T1" },
+            { no: 54, pos: "CHECK-IN DEPARTURE 2", callsign: "ARIES BRAVO", section: "TMA PROTECTION T1" },
+            { no: 55, pos: "CHECK-IN DEPARTURE 3", callsign: "ARIES CHARLY", section: "TMA PROTECTION T1" },
+            { no: 56, pos: "RUANG TUNGGU GATE 1-7", callsign: "GALAXY ALFA", section: "TMA PROTECTION T1" },
+            { no: 57, pos: "RUANG TUNGGU GATE 8-15", callsign: "GALAXY BRAVO", section: "TMA PROTECTION T1" },
+            { no: 58, pos: "KEDATANGAN AIRSIDE 1B", callsign: "KOMET INDIA", section: "TMA PROTECTION T1" },
+            { no: 59, pos: "KEDATANG LANDSIDE 1B", callsign: "KOMET BRAVO", section: "TMA PROTECTION T1" },
+            { no: 60, pos: "SSCP ARRIVAL T1 (PEMERIKSA ID)", callsign: "VIRGO ALFA", section: "TMA PROTECTION T1" },
+            { no: 61, pos: "WALKING PATROL T1", callsign: "VENUS ALFA", section: "TMA PROTECTION T1" },
+            { no: 62, pos: "CCTV TERMINAL 1", callsign: "VEGA SATU", section: "TMA PROTECTION T1" },
+            { no: 63, pos: "KEDATANGAN AIRSIDE 1A", callsign: "KOMET DELTA", section: "TMA PROTECTION T1" },
+            { no: 64, pos: "SSCP MAKE UP T1 (PEMERIKSA ID)", callsign: "VIRGO MIKE", section: "TMA PROTECTION T1" },
+            { no: 65, pos: "SSCP DEPARTURE T1 (PEMERIKSA ID)", callsign: "VIRGO DELTA", section: "TMA PROTECTION T1" },
+            { no: 66, pos: "KEDATANGAN LANDISDE 1A", callsign: "KOMET ALFA", section: "TMA PROTECTION T1" },
+            { no: 67, pos: "AIRPORT SECURITY CHIEF TMA T2", callsign: "PAPA TANGGO 2", section: "TMA PROTECTION T2" },
+            { no: 68, pos: "AIRPORT SECURITY CHIEF ASSISTANT 3 (CCTV & WP)", callsign: "CHARLIE SIERRA", section: "TMA PROTECTION T2" },
+            { no: 69, pos: "LOADING DOCK BARAT", callsign: "LIBRA BRAVO", section: "TMA PROTECTION T2" },
+            { no: 70, pos: "WALKING PATROL T2", callsign: "VENUS BRAVO", section: "TMA PROTECTION T2" },
+            { no: 71, pos: "CCTV T2", callsign: "VEGA DUA", section: "TMA PROTECTION T2" },
+            { no: 72, pos: "SSCP MAKE UP T2", callsign: "SIERRA MIKE", section: "TMA PROTECTION T2" },
+            { no: 73, pos: "MEETING POINT T2", callsign: "MIKE ALFA", section: "TMA PROTECTION T2" },
+            { no: 74, pos: "RUANG TUNGGU GATE 1-3", callsign: "ORION ALFA", section: "TMA PROTECTION T2" },
+            { no: 75, pos: "RUANG TUNGGU GATE 4-6", callsign: "ORION BRAVO", section: "TMA PROTECTION T2" },
+            { no: 76, pos: "SSCP DEPARTURE T2 (PEMERIKSA ID)", callsign: "SIERRA DELTA", section: "TMA PROTECTION T2" },
+            { no: 77, pos: "SSCP ARRIVAL T2 (PEMERIKSA ID)", callsign: "SIERRA ALFA", section: "TMA PROTECTION T2" },
+            { no: 78, pos: "KEDATANGAN AIRSIDE (TRAVALATOR) T2", callsign: "TROJAN ALFA", section: "TMA PROTECTION T2" },
+            { no: 79, pos: "KEDATANGAN LANDSIDE (PINTU KELUAR) T2", callsign: "TROJAN BARVO", section: "TMA PROTECTION T2" },
+            { no: 80, pos: "AIRPORT SECURITY CHIEF NTMA", callsign: "PAPA NOVEMBER", section: "NTMA PROTECTION" },
+            { no: 81, pos: "AIRPORT SECURITY CHIEF ASSISTANT NTMA 1/ Main Gate T1", callsign: "NOVEMBER ALFA", section: "NTMA PROTECTION" },
+            { no: 82, pos: "AIRPORT SECURITY CHIEF ASSISTANT NTMA 2/ Main Gate T2", callsign: "NOVEMBER BRAVO", section: "NTMA PROTECTION" },
+            { no: 83, pos: "AIRPORT SECURITY CHIEF ASSISTANT PATROLI", callsign: "NOVEMBER CHARLIE", section: "NTMA PROTECTION" },
+            { no: 84, pos: "EMPU", callsign: "ECHO ULTRA", section: "NTMA PROTECTION" },
+            { no: 85, pos: "BANJAR KEMUNING", callsign: "BRAVO KOMET", section: "NTMA PROTECTION" },
+            { no: 86, pos: "VIP AIRSIDE", callsign: "VICTOR ALFA", section: "NTMA PROTECTION" },
+            { no: 87, pos: "AOB (CS)", callsign: "ALFA BRAVO", section: "NTMA PROTECTION" },
+            { no: 88, pos: "LALIN T1", callsign: "LIMA NOVEMBER 1", section: "NTMA PROTECTION" },
+            { no: 89, pos: "LALIN T2", callsign: "LIMA NOVEMBER 2", section: "NTMA PROTECTION" },
+            { no: 90, pos: "MOBIL PATROLI T01", callsign: "TANGGO 1", section: "NTMA PROTECTION" },
+            { no: 91, pos: "MOBIL PATROLI T02", callsign: "TANGGO 2", section: "NTMA PROTECTION" },
+            { no: 92, pos: "MOBIL PATROLI T03", callsign: "TANGGO 3", section: "NTMA PROTECTION" },
+            { no: 93, pos: "MOBIL PATROLI T04", callsign: "TANGGO 4", section: "NTMA PROTECTION" }
+        ];
+
+        let currentData = [];
+        let customData = [];
+
+        const searchInput = document.getElementById('searchInput');
+        const sectionFilter = document.getElementById('sectionFilter');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const dataTable = document.getElementById('dataTable');
+        const noResults = document.getElementById('noResults');
+        const totalCount = document.getElementById('totalCount');
+        const quickPills = document.getElementById('quickPills');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCustomData();
+            combineAndInitData();
+            populateSectionFilter();
+            renderQuickPills();
+            renderTable(currentData);
+        });
+
+        function loadCustomData() {
+            const stored = localStorage.getItem('juanda_custom_callsigns');
+            if (stored) {
+                try {
+                    customData = JSON.parse(stored);
+                } catch(e) {
+                    customData = [];
+                }
+            }
+        }
+
+        function combineAndInitData() {
+            currentData = [...defaultCallSignData, ...customData];
+        }
+
+        function populateSectionFilter() {
+            const sections = [...new Set(currentData.map(item => item.section))].sort();
+            sectionFilter.innerHTML = '<option value="">Semua Section (All)</option>';
+            const datalist = document.getElementById('sectionSuggestions');
+            if(datalist) datalist.innerHTML = '';
+
+            sections.forEach(sec => {
+                const opt = document.createElement('option');
+                opt.value = sec;
+                opt.textContent = sec;
+                sectionFilter.appendChild(opt);
+
+                if(datalist) {
+                    const dlOpt = document.createElement('option');
+                    dlOpt.value = sec;
+                    datalist.appendChild(dlOpt);
+                }
+            });
+        }
+
+        function renderQuickPills() {
+            const topSections = ['AIRPORT OPERATION', 'AIRPORT TECHNICAL', 'TMA PROTECTION T1', 'TMA PROTECTION T2', 'NTMA PROTECTION'];
+            quickPills.innerHTML = '<span class="text-[9px] sm:text-[10px] font-black uppercase text-slate-400 tracking-wider whitespace-nowrap mr-1">Akses Cepat:</span>';
+            
+            topSections.forEach(sec => {
+                const pill = document.createElement('button');
+                pill.className = 'px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold rounded-lg bg-white/80 hover:bg-cyan-50 text-slate-700 hover:text-cyan-700 border border-slate-200 transition-all whitespace-nowrap shadow-xs active:scale-95';
+                pill.textContent = sec;
+                pill.onclick = () => {
+                    sectionFilter.value = sec;
+                    filterData();
+                };
+                quickPills.appendChild(pill);
+            });
+        }
+
+        function renderTable(data) {
+            const mobileView = document.getElementById('mobileCardsView');
+            dataTable.innerHTML = '';
+            mobileView.innerHTML = '';
+            totalCount.textContent = data.length;
+
+            if (data.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            data.forEach((item, index) => {
+                const badgeColor = getBadgeClass(item.section);
+                const isCustomBadge = item.isCustom ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] bg-amber-400/20 text-amber-900 border border-amber-400/50 rounded font-extrabold">CUSTOM</span>' : '';
+
+                // 1. Render Desktop Table Row
+                const tr = document.createElement('tr');
+                tr.className = `table-row-hover ${index % 2 === 0 ? 'bg-white/85' : 'bg-slate-50/80'}`;
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-center text-xs font-bold text-slate-400">${item.no}</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">${highlightMatch(item.pos)} ${isCustomBadge}</td>
+                    <td class="py-3.5 px-5 font-black text-blue-700 font-mono-callsign text-base tracking-wider">
+                        ${highlightMatch(item.callsign)}
+                    </td>
+                    <td class="py-3.5 px-5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-extrabold shadow-xs ${badgeColor}">
+                            ${item.section}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center no-print">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="copyCallSign('${item.callsign}', '${item.pos}')" 
+                                    class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-800 hover:text-white bg-cyan-100/90 hover:bg-cyan-600 px-3 py-1.5 rounded-xl transition-all border border-cyan-300 shadow-xs active:scale-95">
+                                <i class="fa-regular fa-copy"></i> Salin
+                            </button>
+                            ${item.isCustom ? `
+                                <button onclick="deleteCustomData(${item.id})" 
+                                        class="inline-flex items-center text-xs text-rose-600 hover:text-white bg-rose-100 hover:bg-rose-600 px-2 py-1.5 rounded-xl transition-all border border-rose-200 shadow-xs" title="Hapus Data">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                dataTable.appendChild(tr);
+
+                // 2. Render Mobile Card View
+                const mCard = document.createElement('div');
+                mCard.className = `p-4 mobile-card flex flex-col gap-2.5 ${index % 2 === 0 ? 'bg-white/95' : 'bg-slate-50/90'}`;
+                mCard.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold text-slate-400 bg-slate-200/80 px-2 py-0.5 rounded-md">#${item.no}</span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${badgeColor}">
+                                ${item.section}
+                            </span>
+                            ${isCustomBadge}
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800 uppercase leading-snug">${highlightMatch(item.pos)}</h4>
+                        <div class="text-base font-black text-blue-700 font-mono-callsign tracking-wider mt-1">
+                            ${highlightMatch(item.callsign)}
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200/60 flex items-center justify-end gap-2 no-print">
+                        <button onclick="copyCallSign('${item.callsign}', '${item.pos}')" 
+                                class="w-full justify-center inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-800 bg-cyan-100/90 active:bg-cyan-600 active:text-white py-2 rounded-xl border border-cyan-300 shadow-xs">
+                            <i class="fa-regular fa-copy"></i> Salin Call Sign
+                        </button>
+                        ${item.isCustom ? `
+                            <button onclick="deleteCustomData(${item.id})" 
+                                    class="px-3 py-2 text-xs text-rose-600 bg-rose-100 active:bg-rose-600 active:text-white rounded-xl border border-rose-200 shadow-xs">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                mobileView.appendChild(mCard);
+            });
+        }
+
+        function highlightMatch(text) {
+            const searchTerm = searchInput.value.trim();
+            if (!searchTerm) return text;
+
+            const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+            return text.replace(regex, '<mark class="bg-amber-300 text-slate-900 px-1 py-0.5 rounded font-bold">$1</mark>');
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function filterData() {
+            const query = searchInput.value.toLowerCase().trim();
+            const selectedSection = sectionFilter.value;
+
+            if (query) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+
+            const filtered = currentData.filter(item => {
+                const matchesSearch = item.pos.toLowerCase().includes(query) || 
+                                      item.callsign.toLowerCase().includes(query) || 
+                                      item.section.toLowerCase().includes(query);
+                
+                const matchesSection = selectedSection === "" || item.section === selectedSection;
+
+                return matchesSearch && matchesSection;
+            });
+
+            renderTable(filtered);
+        }
+
+        searchInput.addEventListener('input', filterData);
+        sectionFilter.addEventListener('change', filterData);
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            filterData();
+            searchInput.focus();
+        });
+
+        function resetFilters() {
+            searchInput.value = '';
+            sectionFilter.value = '';
+            filterData();
+        }
+
+        function copyCallSign(callsign, pos) {
+            const tempInput = document.createElement('input');
+            tempInput.value = `${pos}: ${callsign}`;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`Call Sign <b>${callsign}</b> disalin!`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.innerHTML = message;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function openAddModal() {
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+            document.getElementById('addForm').reset();
+        }
+
+        function handleAddData(e) {
+            e.preventDefault();
+            const pos = document.getElementById('inputPos').value.trim();
+            const callsign = document.getElementById('inputCallsign').value.trim().toUpperCase();
+            const section = document.getElementById('inputSection').value.trim().toUpperCase();
+
+            if(!pos || !callsign || !section) return;
+
+            const newItem = {
+                id: Date.now(),
+                no: currentData.length + 1,
+                pos: pos,
+                callsign: callsign,
+                section: section,
+                isCustom: true
+            };
+
+            customData.push(newItem);
+            localStorage.setItem('juanda_custom_callsigns', JSON.stringify(customData));
+
+            combineAndInitData();
+            populateSectionFilter();
+            filterData();
+
+            closeAddModal();
+            showToast(`Berhasil menambah Call Sign <b>${callsign}</b>`);
+        }
+
+        function deleteCustomData(id) {
+            customData = customData.filter(item => item.id !== id);
+            localStorage.setItem('juanda_custom_callsigns', JSON.stringify(customData));
+            
+            combineAndInitData();
+            populateSectionFilter();
+            filterData();
+            showToast('Data tambahan berhasil dihapus');
+        }
+
+        function getBadgeClass(section) {
+            switch(section) {
+                case 'GM': 
+                case 'CO.GM': 
+                case 'AOCH': 
+                    return 'bg-purple-100 text-purple-900 border border-purple-300';
+                case 'AIRPORT OPERATION': 
+                    return 'bg-blue-100 text-blue-900 border border-blue-300';
+                case 'AIRPORT TECHNICAL': 
+                    return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
+                case 'AIRPORT SAFETY': 
+                    return 'bg-amber-100 text-amber-900 border border-amber-300';
+                case 'STAFF': 
+                    return 'bg-indigo-100 text-indigo-900 border border-indigo-300';
+                case 'SCREENING TERMINAL 1': 
+                case 'SCREENING TERMINAL 2': 
+                    return 'bg-rose-100 text-rose-900 border border-rose-300';
+                case 'TMA PROTECTION T1': 
+                case 'TMA PROTECTION T2': 
+                    return 'bg-cyan-100 text-cyan-900 border border-cyan-300';
+                case 'NTMA PROTECTION': 
+                    return 'bg-slate-200 text-slate-900 border border-slate-400';
+                default: 
+                    return 'bg-slate-100 text-slate-800 border border-slate-300';
+            }
+        }
+    </script>
+</body>
+</html>
